@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Интерактивни тестове по ИТ и Информатика (5. – 11. клас)</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warning: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #e0e7ff 0%, #f1f5f9 50%, #e0f2fe 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1000px;
+      width: 100%;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .filter-tab {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-tab.active, .filter-tab:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .module-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .module-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.12);
+      border-color: var(--primary);
+    }
+
+    .grade-pill {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .module-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .module-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .module-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .start-link {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Екран за подготовка и тест */
+    .quiz-panel {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .setup-box {
+      text-align: center;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .setup-box h2 {
+      margin-bottom: 8px;
+      font-size: 1.6rem;
+    }
+
+    .setup-box p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-group input:focus {
+      border-color: var(--primary);
+    }
+
+    .quiz-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .timer-badge {
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .question-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .question-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .code-inline {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.95em;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .option-label:hover {
+      background: var(--primary-light);
+      border-color: #93c5fd;
+    }
+
+    .option-label input[type="radio"] {
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .option-correct {
+      background: var(--success-bg) !important;
+      border-color: var(--success) !important;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-wrong {
+      background: var(--danger-bg) !important;
+      border-color: var(--danger) !important;
+      color: #7f1d1d;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 13px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+      border: none;
+      padding: 13px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .result-box {
+      margin-top: 28px;
+      padding: 24px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      text-align: center;
+    }
+
+    .grade-display {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .actions-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.7);
+      margin-top: 40px;
+    }
+
+    footer a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-panel {
+        padding: 20px 16px;
+      }
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="goHome()">
+        <span class="brand-badge">ИТ Тестове</span>
+        <span>Платформа за проверка на знанията (5. – 11. клас)</span>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button id="backHomeBtn" class="nav-btn hidden" onclick="goHome()">← Всички тестове</button>
+        <a href="https://azeynev.github.io" class="nav-btn" style="text-decoration: none;">Към сайта</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- НАЧАЛЕН ЕКРАН: ИЗБОР НА КЛАС И МОДУЛ -->
+    <section id="homeView">
+      <div class="hero">
+        <h1>Интерактивни тестове по Информационни технологии</h1>
+        <p>Изберете клас и тематичен модул. Всеки тест генерира на случаен принцип 10 въпроса с време за работа 10 минути и незабавна проверка с оценка.</p>
+      </div>
+
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-tab active" data-filter="all">Всички класове</button>
+        <button class="filter-tab" data-filter="5">5. клас</button>
+        <button class="filter-tab" data-filter="6">6. клас</button>
+        <button class="filter-tab" data-filter="7">7. клас</button>
+        <button class="filter-tab" data-filter="8">8. клас</button>
+        <button class="filter-tab" data-filter="9">9. клас</button>
+        <button class="filter-tab" data-filter="11">11. клас (Профил)</button>
+      </div>
+
+      <div class="modules-grid" id="modulesGrid"></div>
+    </section>
+
+    <!-- ЕКРАН ЗА ВЪВЕЖДАНЕ НА ИМЕ -->
+    <section id="setupView" class="quiz-panel hidden">
+      <div class="setup-box">
+        <span class="grade-pill" id="setupGradeBadge"></span>
+        <h2 id="setupTitle"></h2>
+        <p id="setupDesc"></p>
+
+        <div class="input-group">
+          <label for="studentNameInput">Име и фамилия на ученика (по желание):</label>
+          <input type="text" id="studentNameInput" placeholder="Въведете име и фамилия..." />
+        </div>
+
+        <div class="actions-row">
+          <button class="btn-secondary" onclick="goHome()">Отказ</button>
+          <button class="btn-primary" onclick="startQuiz()">Започни теста (10 мин.)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЕКРАН НА АКТИВНИЯ ТЕСТ -->
+    <section id="quizView" class="quiz-panel hidden">
+      <div class="quiz-header-bar">
+        <div>
+          <span class="grade-pill" id="quizGradeBadge" style="margin-bottom: 4px;"></span>
+          <h2 id="quizTitle" style="font-size: 1.35rem;"></h2>
+        </div>
+        <div class="timer-badge" id="timerDisplay">Оставащо време: 10:00</div>
+      </div>
+
+      <form id="quizForm"></form>
+
+      <div style="text-align: center; margin-top: 24px;" id="submitWrapper">
+        <button type="button" class="btn-primary" onclick="submitQuiz()">Предай теста и провери</button>
+      </div>
+
+      <div id="resultBox" class="result-box hidden"></div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 <a href="https://azeynev.github.io" target="_blank" rel="noopener">д-р Адем Зейнев</a> · Всички права запазени · Лиценз: <a href="https://github.com/azeynev/azeynev.github.io/blob/main/LICENSE" target="_blank" rel="noopener">CC BY-NC 4.0</a>
+  </footer>
+
+  <script>
+    const quizModules = [
+      {
+        id: "it-5",
+        grade: "5",
+        gradeLabel: "5. клас",
+        title: "Основи на компютърните системи и интернет",
+        description: "Основни устройства, файлове, операционна система, браузър и безопасна работа в интернет.",
+        questions: [
+          { q: "Какво е компютър?", o: ["Устройство за обработка на данни", "Обикновен телефон", "Телевизор"], a: "Устройство за обработка на данни" },
+          { q: "Какво прави мишката на компютъра?", o: ["Избира и управлява обекти на екрана", "Създава автоматично документи", "Възпроизвежда звук"], a: "Избира и управлява обекти на екрана" },
+          { q: "Какво е клавиатура?", o: ["Устройство за въвеждане на текст и команди", "Монитор", "Изходно устройство"], a: "Устройство за въвеждане на текст и команди" },
+          { q: "Какво е интернет?", o: ["Световна мрежа за обмен на информация", "Единичен компютър", "Текстов редактор"], a: "Световна мрежа за обмен на информация" },
+          { q: "Какво означава съкращението WWW?", o: ["World Wide Web", "Wide Web World", "Web World Window"], a: "World Wide Web" },
+          { q: "Какво е адрес на електронна поща (e-mail)?", o: ["Уникален адрес за изпращане и получаване на съобщения по интернет", "Телефонен номер", "Домашен пощенски код"], a: "Уникален адрес за изпращане и получаване на съобщения по интернет" },
+          { q: "Какво е операционна система?", o: ["Основна програма за управление на компютъра", "Програма за рисуване", "Музикален плеър"], a: "Основна програма за управление на компютъра" },
+          { q: "Какво е браузър?", o: ["Програма за разглеждане на уеб страници", "Програма за рисуване", "Програма за таблици"], a: "Програма за разглеждане на уеб страници" },
+          { q: "Какво е HTML?", o: ["Език за създаване и структуриране на уеб страници", "Програма за рисуване", "Операционна система"], a: "Език за създаване и структуриране на уеб страници" },
+          { q: "Какво е лаптоп?", o: ["Преносим компютър", "Стационарен монитор", "Принтер"], a: "Преносим компютър" },
+          { q: "Какво е приложение (апликация)?", o: ["Програма, която изпълнява конкретна задача", "Вид кабел", "Принтер"], a: "Програма, която изпълнява конкретна задача" },
+          { q: "Какво е твърд диск?", o: ["Устройство за трайно съхранение на данни", "Вид мишка", "Екран"], a: "Устройство за трайно съхранение на данни" },
+          { q: "Какво означава URL?", o: ["Uniform Resource Locator (уеб адрес)", "Universal Radio Link", "Unusual Resource List"], a: "Uniform Resource Locator (уеб адрес)" },
+          { q: "Какво е файл?", o: ["Именуван запис на данни на компютъра", "Вид компютър", "Програма за рисуване"], a: "Именуван запис на данни на компютъра" },
+          { q: "Какво е компютърен вирус?", o: ["Зловредна програма, която може да увреди системата или данните", "Програма за рисуване", "Програма за текстообработка"], a: "Зловредна програма, която може да увреди системата или данните" },
+          { q: "Какво е парола?", o: ["Таен код за защита на профил или устройство", "Вид програма", "Външна памет"], a: "Таен код за защита на профил или устройство" },
+          { q: "Какво е SMS?", o: ["Кратко текстово съобщение по мобилна мрежа", "Вид компютър", "Уеб браузър"], a: "Кратко текстово съобщение по мобилна мрежа" },
+          { q: "Какво е Wi-Fi?", o: ["Технология за безжична интернет връзка", "Вид захранващ кабел", "Програма за музика"], a: "Технология за безжична интернет връзка" }
+        ]
+      },
+      {
+        id: "it-6",
+        grade: "6",
+        gradeLabel: "6. клас",
+        title: "Хардуер, софтуер и интернет услуги",
+        description: "Разлика между хардуер и софтуер, уеб технологии, протоколи, търсачки и онлайн сигурност.",
+        questions: [
+          { q: "Какво означава съкращението IT?", o: ["Информационни технологии", "Икономически термин", "Интернет телевизия"], a: "Информационни технологии" },
+          { q: "Какво е софтуер?", o: ["Програмите и приложенията за компютъра", "Физическите части на компютъра", "Захранващите кабели"], a: "Програмите и приложенията за компютъра" },
+          { q: "Какво е хардуер?", o: ["Физическите части и устройства на компютъра", "Програми за компютъра", "Интернет сайтове"], a: "Физическите части и устройства на компютъра" },
+          { q: "Какво е операционна система?", o: ["Системен софтуер, който управлява компютъра", "Програма за редактиране на снимки", "Интернет браузър"], a: "Системен софтуер, който управлява компютъра" },
+          { q: "Какво е уеб страница?", o: ["Електронен документ, достъпен в интернет чрез браузър", "Източник на електрическа енергия", "Програма за архивиране"], a: "Електронен документ, достъпен в интернет чрез браузър" },
+          { q: "Какъв е основният език за описание на структурата на уеб страници?", o: ["HTML", "Java", "SQL"], a: "HTML" },
+          { q: "Какво прави CSS?", o: ["Определя стиловете, цветовете и оформлението на уеб страниците", "Управлява връзката с интернет", "Проверява за вируси"], a: "Определя стиловете, цветовете и оформлението на уеб страниците" },
+          { q: "Какво е браузър?", o: ["Програма за разглеждане на уеб страници", "Вид сървър", "Програма за писане на текст"], a: "Програма за разглеждане на уеб страници" },
+          { q: "Какво означава URL?", o: ["Адрес на ресурс (уеб страница) в интернет", "Вид процесор", "Програма за рисуване"], a: "Адрес на ресурс (уеб страница) в интернет" },
+          { q: "Какво е e-mail?", o: ["Електронна поща", "Вид компютърна игра", "Текстов редактор"], a: "Електронна поща" },
+          { q: "Какво е социална мрежа?", o: ["Онлайн платформа за общуване и споделяне", "Физическо устройство", "Антивирусна програма"], a: "Онлайн платформа за общуване и споделяне" },
+          { q: "Какво прави интернет търсачката?", o: ["Помага за намиране на информация в интернет", "Чете хартиени книги", "Защитава от токов удар"], a: "Помага за намиране на информация в интернет" },
+          { q: "Какво е парола?", o: ["Таен код за защита на лична информация и профили", "Място за съхранение на снимки", "Вид уеб страница"], a: "Таен код за защита на лична информация и профили" },
+          { q: "Какво означава HTTP?", o: ["Протокол за пренос на уеб страници", "Програма за писане на код", "Вид компютърна мрежа"], a: "Протокол за пренос на уеб страници" },
+          { q: "Какво е блог?", o: ["Онлайн дневник или сайт с редовни публикации", "Програма за векторна графика", "Вид компютърна игра"], a: "Онлайн дневник или сайт с редовни публикации" },
+          { q: "Какво представлява Google Search?", o: ["Търсачка за информация в интернет", "Операционна система", "Графичен редактор"], a: "Търсачка за информация в интернет" },
+          { q: "Какъв тип софтуер е Windows?", o: ["Операционна система", "Програма за рисуване", "Уеб браузър"], a: "Операционна система" },
+          { q: "Какво е компютърен вирус?", o: ["Зловредна програма, която може да повреди компютъра", "Програма за редактиране на текст", "Устройство за печат"], a: "Зловредна програма, която може да повреди компютъра" }
+        ]
+      },
+      {
+        id: "it-7-office",
+        grade: "7",
+        gradeLabel: "7. клас · Част 1",
+        title: "Приложен софтуер, файлове и хардуер",
+        description: "Текстообработка, електронни таблици, презентации, клавишни комбинации, памети и периферия.",
+        questions: [
+          { q: "Кой от изброените е операционна система?", o: ["Windows", "Word", "Google", "Excel"], a: "Windows" },
+          { q: "Кое от следните е програма за обработка на текст?", o: ["Word", "Excel", "Paint", "Chrome"], a: "Word" },
+          { q: "Какво означава съкращението CPU?", o: ["Central Processing Unit (централен процесор)", "Computer Personal Unit", "Control Program Unit", "Central Print Unit"], a: "Central Processing Unit (централен процесор)" },
+          { q: "Коя клавишна комбинация запазва документ?", o: ["Ctrl + S", "Ctrl + P", "Ctrl + Z", "Ctrl + X"], a: "Ctrl + S" },
+          { q: "Кой е основният уеб браузър на Google?", o: ["Chrome", "Edge", "Firefox", "Safari"], a: "Chrome" },
+          { q: "Какъв тип файл има разширение .docx?", o: ["Текстов документ", "Изображение", "Електронна таблица", "Презентация"], a: "Текстов документ" },
+          { q: "Коя програма се използва за създаване на презентации?", o: ["PowerPoint", "Excel", "Word", "Paint"], a: "PowerPoint" },
+          { q: "Кое от изброените е устройство за трайно съхранение на данни?", o: ["HDD / SSD", "RAM", "CPU", "GPU"], a: "HDD / SSD" },
+          { q: "Кое е входно устройство?", o: ["Клавиатура", "Принтер", "Монитор", "Слушалки"], a: "Клавиатура" },
+          { q: "Коя програма служи за работа с електронни таблици?", o: ["Excel", "Word", "PowerPoint", "Paint"], a: "Excel" },
+          { q: "Кое е изходно устройство?", o: ["Монитор", "Мишка", "Клавиатура", "Микрофон"], a: "Монитор" },
+          { q: "Какво прави клавишът Print Screen?", o: ["Прави снимка на екрана", "Печата документ на принтер", "Изтрива избран файл", "Затваря програмата"], a: "Прави снимка на екрана" },
+          { q: "С какво разширение се записва презентация в PowerPoint?", o: [".pptx", ".docx", ".xlsx", ".jpg"], a: ".pptx" },
+          { q: "Коя от следните е програма за растерна графика и рисуване?", o: ["Paint", "Excel", "PowerPoint", "Access"], a: "Paint" },
+          { q: "Какво означава действието drag and drop?", o: ["Провлачване и пускане с мишката", "Запис и възпроизвеждане", "Скриване на файл", "Изрязване на текст"], a: "Провлачване и пускане с мишката" },
+          { q: "Коя от следните е операционна система с отворен код?", o: ["Linux", "Windows", "macOS", "iOS"], a: "Linux" },
+          { q: "Кое е преносим запаметяващ носител?", o: ["USB флаш памет", "Монитор", "Клавиатура", "Захранващ блок"], a: "USB флаш памет" },
+          { q: "Как се нарича локална мрежа в рамките на училище или офис?", o: ["LAN", "WAN", "PAN", "WWW"], a: "LAN" },
+          { q: "Каква е основната роля на RAM паметта?", o: ["Временна оперативна памет по време на работа", "Постоянен архив", "Охлаждане на процесора", "Входно устройство"], a: "Временна оперативна памет по време на работа" }
+        ]
+      },
+      {
+        id: "it-7-web",
+        grade: "7",
+        gradeLabel: "7. клас · Част 2",
+        title: "Уеб технологии, мрежи и алгоритми",
+        description: "HTML, CSS, JavaScript, IP адреси, протоколи HTTP и FTP, мрежови устройства и алгоритми.",
+        questions: [
+          { q: "Какво означава HTML?", o: ["HyperText Markup Language", "Home Tool Markup Language", "Hyperlinks and Text Markup Language"], a: "HyperText Markup Language" },
+          { q: "Какво определя CSS?", o: ["Визуалния стил и оформлението на уеб страници", "Съдържанието на текстови документи", "Скоростта на процесора"], a: "Визуалния стил и оформлението на уеб страници" },
+          { q: "Какво е IP адрес?", o: ["Уникален идентификатор на устройство в мрежата", "Програма за сигурност", "Вид уеб браузър"], a: "Уникален идентификатор на устройство в мрежата" },
+          { q: "Кой е основният скриптов език за интерактивност в уеб страници?", o: ["JavaScript", "HTML", "CSS"], a: "JavaScript" },
+          { q: "Какво означава URL?", o: ["Uniform Resource Locator", "Universal Resource Link", "Unified Resource Location"], a: "Uniform Resource Locator" },
+          { q: "Каква е основната задача на HTML?", o: ["Структурира съдържанието на уеб страница", "Добавя анимации и стилове", "Управлява локалната мрежа"], a: "Структурира съдържанието на уеб страница" },
+          { q: "Какво означава SEO?", o: ["Оптимизация на уебсайт за търсачки", "Език за програмиране", "Вид мрежов кабел"], a: "Оптимизация на уебсайт за търсачки" },
+          { q: "Какъв е основният протокол за прехвърляне на уеб страници?", o: ["HTTP / HTTPS", "FTP", "SMTP"], a: "HTTP / HTTPS" },
+          { q: "Какво съдържа файл с разширение .css?", o: ["Правила за стилове на уеб страници", "Видео запис", "Архивирани документи"], a: "Правила за стилове на уеб страници" },
+          { q: "Какво е алгоритъм?", o: ["Точна последователност от стъпки за решаване на задача", "Вид компютърна мрежа", "Част от дънната платка"], a: "Точна последователност от стъпки за решаване на задача" },
+          { q: "Какво е мрежова карта?", o: ["Устройство за свързване на компютър към мрежа", "Вид сървър", "Програма за чат"], a: "Устройство за свързване на компютър към мрежа" },
+          { q: "Какво е програмиране?", o: ["Процес на създаване на компютърни програми (софтуер)", "Запис на файл върху диск", "Четене на електронна поща"], a: "Процес на създаване на компютърни програми (софтуер)" },
+          { q: "Какво е локална мрежа (LAN)?", o: ["Мрежа, свързваща устройства на ограничена площ (дом, училище)", "Световна мрежа", "Вид интернет протокол"], a: "Мрежа, свързваща устройства на ограничена площ (дом, училище)" },
+          { q: "За какво служи протоколът FTP?", o: ["За прехвърляне на файлове между компютри в мрежа", "За изпращане на SMS", "За рисуване в браузъра"], a: "За прехвърляне на файлове между компютри в мрежа" },
+          { q: "Какво е компютърна мрежа?", o: ["Група от свързани устройства за обмен на данни и ресурси", "Програма за защита", "Вид клавиатура"], a: "Група от свързани устройства за обмен на данни и ресурси" },
+          { q: "Какво е типизиране на данни в програмирането?", o: ["Определяне на вида на данните (числа, текст, логически стойности)", "Свързване на два монитора", "Вид операционна система"], a: "Определяне на вида на данните (числа, текст, логически стойности)" }
+        ]
+      },
+      {
+        id: "it-8",
+        grade: "8",
+        gradeLabel: "8. клас",
+        title: "Компютърни системи, мрежи и уеб разработка",
+        description: "Архитектурни компоненти (SSD, кеш памет, процесор), локални и хибридни мрежи, HTML/CSS/JS и бази данни.",
+        questions: [
+          { q: "Какво означава HTML?", o: ["HyperText Markup Language", "Home Tool Markup Language", "Hyperlinks and Text Markup Language"], a: "HyperText Markup Language" },
+          { q: "Кой е основният език за стилизиране на уеб страници?", o: ["CSS", "HTML", "JavaScript"], a: "CSS" },
+          { q: "Какво е URL?", o: ["Uniform Resource Locator", "Uniform Reference Link", "Unified Resource Link"], a: "Uniform Resource Locator" },
+          { q: "Кой протокол се използва за прехвърляне на уеб страници?", o: ["HTTP", "FTP", "SMTP"], a: "HTTP" },
+          { q: "Какво представлява браузърът?", o: ["Програма за разглеждане на уеб страници", "Език за програмиране", "Уеб сървър"], a: "Програма за разглеждане на уеб страници" },
+          { q: "Какво означава IP адрес?", o: ["Internet Protocol адрес", "Internet Provider", "Internal Program"], a: "Internet Protocol адрес" },
+          { q: "Кой от следните е обикновен текстов редактор?", o: ["Notepad", "Photoshop", "Excel"], a: "Notepad" },
+          { q: "Какъв е файлът с разширение .css?", o: ["Стилов файл за уеб страница", "Аудио файл", "Изпълним файл"], a: "Стилов файл за уеб страница" },
+          { q: "Кой език използваме за добавяне на интерактивност към уеб страница?", o: ["JavaScript", "HTML", "CSS"], a: "JavaScript" },
+          { q: "Какво е търсачка?", o: ["Уеб система за намиране на информация в интернет", "Входно устройство", "Софтуер за рисуване"], a: "Уеб система за намиране на информация в интернет" },
+          { q: "Какво е мрежова карта?", o: ["Устройство за свързване на компютър към мрежа", "Програма за защита", "Уеб браузър"], a: "Устройство за свързване на компютър към мрежа" },
+          { q: "Какво представлява кеш паметта?", o: ["Много бърза памет за временно съхранение на често ползвани данни", "Вид външен твърд диск", "Програма за архивиране"], a: "Много бърза памет за временно съхранение на често ползвани данни" },
+          { q: "Какво е процесор (CPU)?", o: ["Централен изчислителен и управляващ блок на компютъра", "Вид твърд диск", "Изходно устройство"], a: "Централен изчислителен и управляващ блок на компютъра" },
+          { q: "Какво е операционна система?", o: ["Програма, която управлява хардуера и софтуера на компютъра", "Програма за рисуване", "Програма за редактиране на видео"], a: "Програма, която управлява хардуера и софтуера на компютъра" },
+          { q: "Какво е SSD диск?", o: ["Бързо енергонезависимо устройство за съхранение на данни без движещи се части", "Вид процесор", "Вид оперативна памет"], a: "Бързо енергонезависимо устройство за съхранение на данни без движещи се части" },
+          { q: "Кой е стандартният език за заявки към релационни бази данни?", o: ["SQL", "HTML", "CSS"], a: "SQL" },
+          { q: "Какво са данните в информатиката?", o: ["Информация, представена във форма, удобна за съхранение и обработка", "Вид процесор", "Програма за рисуване"], a: "Информация, представена във форма, удобна за съхранение и обработка" },
+          { q: "Какво е хибридна мрежа?", o: ["Мрежа, комбинираща различни мрежови технологии и топологии", "Вид процесор", "Вид мрежова карта"], a: "Мрежа, комбинираща различни мрежови технологии и топологии" }
+        ]
+      },
+      {
+        id: "it-9",
+        grade: "9",
+        gradeLabel: "9. клас",
+        title: "Информационни технологии и дигитална сигурност",
+        description: "История на компютрите и WWW, хардуерни компоненти, облачни услуги, фишинг, защитни стени и файлови формати.",
+        questions: [
+          { q: "Кой компонент извършва основните изчисления в компютъра?", o: ["Процесорът", "Мониторът", "Мишката", "Принтерът"], a: "Процесорът" },
+          { q: "Кой е създателят на световната уеб мрежа (WWW)?", o: ["Тим Бърнърс-Лий", "Бил Гейтс", "Стив Джобс", "Марк Зукърбърг"], a: "Тим Бърнърс-Лий" },
+          { q: "Какво е IP адрес?", o: ["Уникален идентификатор на устройство в мрежа", "Процесорен чип", "Електронен пощенски адрес", "Парола за Wi-Fi"], a: "Уникален идентификатор на устройство в мрежа" },
+          { q: "Кой файлов формат е за текстови документи?", o: [".docx", ".mp3", ".exe", ".png"], a: ".docx" },
+          { q: "Кое устройство съхранява данни трайно?", o: ["Хард диск / SSD", "RAM", "Процесор", "Захранване"], a: "Хард диск / SSD" },
+          { q: "Какво означава абревиатурата CPU?", o: ["Централен процесорен блок", "Памет за съхранение", "Мрежово устройство", "Видео карта"], a: "Централен процесорен блок" },
+          { q: "Кой компонент е отговорен за генерирането и визуализирането на образи?", o: ["Видео карта", "Хард диск", "Мрежова карта", "Захранване"], a: "Видео карта" },
+          { q: "Кое от изброените е операционна система?", o: ["Windows", "Google Chrome", "MS Word", "Facebook"], a: "Windows" },
+          { q: "Какво е URL?", o: ["Адрес на уеб страница", "Вид мрежов кабел", "Компютърен вирус", "Операционна система"], a: "Адрес на уеб страница" },
+          { q: "Какво представлява 'фишинг' атаката?", o: ["Измама за кражба на лични данни и пароли чрез фалшиви съобщения/сайтове", "Антивирусна програма", "Обновяване на системата", "Инсталиране на игра"], a: "Измама за кражба на лични данни и пароли чрез фалшиви съобщения/сайтове" },
+          { q: "Кой формат е за растерни изображения?", o: [".jpg", ".mp4", ".docx", ".pdf"], a: ".jpg" },
+          { q: "Какво е LAN мрежа?", o: ["Локална мрежа", "Глобална мрежа", "Спътникова връзка", "Мобилна връзка"], a: "Локална мрежа" },
+          { q: "Кое устройство се използва за въвеждане на текст?", o: ["Клавиатура", "Мишка", "Монитор", "Тонколона"], a: "Клавиатура" },
+          { q: "Коя памет е бърза, но временна (енергозависима)?", o: ["RAM", "SSD", "Хард диск", "DVD"], a: "RAM" },
+          { q: "Какво е облачна услуга (Cloud)?", o: ["Съхранение и обработка на данни на отдалечени сървъри в интернет", "Кабелна връзка", "Видео игра", "Офлайн редактор"], a: "Съхранение и обработка на данни на отдалечени сървъри в интернет" },
+          { q: "Кой от изброените е един от първите електронни компютри?", o: ["ENIAC", "Macintosh", "IBM PC", "ZX Spectrum"], a: "ENIAC" },
+          { q: "Кое приложение се използва за електронна поща и календар?", o: ["Outlook", "Excel", "PowerPoint", "Paint"], a: "Outlook" },
+          { q: "Какво означава HDMI?", o: ["Интерфейс за пренос на висококачествен аудио и видео сигнал", "Вид оперативна памет", "Програмен език", "Уеб браузър"], a: "Интерфейс за пренос на висококачествен аудио и видео сигнал" },
+          { q: "Какво е антивирусна програма?", o: ["Софтуер за откриване и защита от зловреден код", "Програма за обработка на снимки", "Мултимедиен плеър", "Операционна система"], a: "Софтуер за откриване и защита от зловреден код" },
+          { q: "Какво е защитна стена (firewall)?", o: ["Система за контрол на мрежовия трафик и защита от неоторизиран достъп", "Програма за редактиране на видео", "Вид принтер", "Вид кабел"], a: "Система за контрол на мрежовия трафик и защита от неоторизиран достъп" }
+        ]
+      },
+      {
+        id: "inf-11-python",
+        grade: "11",
+        gradeLabel: "11. клас · Програмиране",
+        title: "Програмиране на Python",
+        description: "Променливи, типове данни, оператори, условни конструкции, цикли, функции, списъци, кортежи и речници.",
+        questions: [
+          { q: "Как се декларира променлива в Python?", o: ["var x = 5", "int x = 5", "x = 5", "let x = 5"], a: "x = 5" },
+          { q: "Кой от изброените оператори е логическо И в Python?", o: ["&&", "and", "&", "и"], a: "and" },
+          { q: "Как се дефинира функция в Python?", o: ["function myFunc():", "def myFunc():", "fun myFunc():", "define myFunc():"], a: "def myFunc():" },
+          { q: "Кой метод използваме за добавяне на елемент в края на списък?", o: ["list.add(x)", "list.push(x)", "list.append(x)", "list.insert(x)"], a: "list.append(x)" },
+          { q: "Какво ще бъде отпечатано: print(type(10.5))?", o: ["<class 'int'>", "<class 'str'>", "<class 'float'>", "<class 'double'>"], a: "<class 'float'>" },
+          { q: "Какъв е резултатът от израза 3 ** 2 в Python?", o: ["6", "9", "8", "Error"], a: "9" },
+          { q: "Какво ще отпечата: print(len('Python'))?", o: ["5", "6", "7", "Error"], a: "6" },
+          { q: "Как се започва цикъл for за 10 итерации в Python?", o: ["for (i = 0; i < 10; i++)", "foreach i in range(10)", "for i in range(10):", "loop i in 10"], a: "for i in range(10):" },
+          { q: "Кой е правилният начин за коментар на един ред в Python?", o: ["/* коментар */", "-- коментар", "// коментар", "# коментар"], a: "# коментар" },
+          { q: "Какво ще бъде отпечатано при целочислено деление: print(5 // 2)?", o: ["2", "2.5", "3", "3.0"], a: "2" },
+          { q: "Какво ще върне изразът bool(0)?", o: ["True", "False", "None", "Error"], a: "False" },
+          { q: "Кой от изброените типове данни е неизменяем (immutable)?", o: ["list", "set", "tuple", "dictionary"], a: "tuple" },
+          { q: "Как се създава празен речник (dictionary)?", o: ["d = {}", "d = []", "d = ()", "d = <>"], a: "d = {}" },
+          { q: "Как се чете вход от клавиатурата в Python?", o: ["scan()", "cin", "input()", "read()"], a: "input()" },
+          { q: "Кой оператор проверява дали елемент съществува в списък?", o: ["in", "has", "find", "contains"], a: "in" },
+          { q: "Какво ще бъде резултатът от израза 'a' + 'b'?", o: ["'ab'", "'a b'", "'a+b'", "Error"], a: "'ab'" },
+          { q: "Кой метод премахва първото срещане на елемент от списък по стойност?", o: ["remove()", "delete()", "pop()", "discard()"], a: "remove()" },
+          { q: "Какъв тип ще бъде резултатът от: type([])?", o: ["<class 'tuple'>", "<class 'list'>", "<class 'dict'>", "<class 'set'>"], a: "<class 'list'>" },
+          { q: "Коя ключова дума се използва за връщане на резултат от функция?", o: ["return", "break", "stop", "end"], a: "return" },
+          { q: "Какво ще отпечата: print(2 != 3)?", o: ["True", "False", "None", "Error"], a: "True" },
+          { q: "Как се обозначава блок от код в Python?", o: ["Със скоби {}", "С отстъп (indentation)", "С точка и запетая", "С begin/end"], a: "С отстъп (indentation)" },
+          { q: "Коя функция преобразува число в текстов низ?", o: ["str()", "int()", "float()", "char()"], a: "str()" },
+          { q: "Кои са стойностите от булев тип (bool) в Python?", o: ["yes / no", "on / off", "True / False", "1 / -1"], a: "True / False" },
+          { q: "Какво ще бъде резултатът от: print(3 > 2 and 4 > 1)?", o: ["True", "False", "None", "Error"], a: "True" },
+          { q: "Как се нарича грешка, която възниква по време на изпълнение на програмата?", o: ["Синтактична грешка", "Логическа грешка", "Грешка по време на изпълнение (Runtime error)", "Правописна грешка"], a: "Грешка по време на изпълнение (Runtime error)" },
+          { q: "Какво ще бъде отпечатано: print('Hello' * 3)?", o: ["HelloHelloHello", "Hello3", "Error", "Hello Hello Hello"], a: "HelloHelloHello" },
+          { q: "Какъв е резултатът от остатъка при деление: 10 % 3?", o: ["1", "3", "0", "3.3"], a: "1" },
+          { q: "Какво прави методът pop() без аргументи върху списък?", o: ["Добавя елемент", "Премахва и връща последния елемент", "Изтрива целия списък", "Сортира списъка"], a: "Премахва и връща последния елемент" },
+          { q: "Как се създава празно множество (set)?", o: ["set()", "{}", "()", "[]"], a: "set()" },
+          { q: "Коя функция преобразува стойност в цяло число?", o: ["int()", "str()", "float()", "chr()"], a: "int()" },
+          { q: "Кой оператор използваме за проверка на равенство между две стойности?", o: ["=", "==", "!=", ":="], a: "==" },
+          { q: "Кои числа генерира функцията range(3)?", o: ["0, 1, 2", "1, 2, 3", "0, 1, 2, 3", "Само 3"], a: "0, 1, 2" },
+          { q: "Коя структура позволява съхраняване на двойки ключ–стойност?", o: ["list", "tuple", "dictionary", "set"], a: "dictionary" },
+          { q: "Коя ключова дума пропуска остатъка от текущата итерация в цикъл?", o: ["skip", "pass", "continue", "break"], a: "continue" },
+          { q: "Какво прави ключовата дума 'break' в цикъл?", o: ["Прекратява незабавно изпълнението на цикъла", "Пропуска само една стъпка", "Рестартира програмата", "Не прави нищо"], a: "Прекратява незабавно изпълнението на цикъла" }
+        ]
+      },
+      {
+        id: "inf-11-ka",
+        grade: "11",
+        gradeLabel: "11. клас · Хардуер",
+        title: "Компютърни архитектури",
+        description: "Архитектури на Фон Нойман и Харвард, АЛУ, управляващо устройство, RAM, ROM, кеш памет и системни шини.",
+        questions: [
+          { q: "Какво представлява архитектурата на компютъра?", o: ["Логическата организация и взаимодействието между основните му компоненти", "Само дизайнът на кутията", "Само операционната система"], a: "Логическата организация и взаимодействието между основните му компоненти" },
+          { q: "Коя част от процесора изпълнява аритметични и логически операции?", o: ["Аритметично-логическото устройство (АЛУ / ALU)", "Оперативната памет", "Твърдият диск"], a: "Аритметично-логическото устройство (АЛУ / ALU)" },
+          { q: "Каква е функцията на управляващото устройство (Control Unit)?", o: ["Декодира инструкциите и координира работата на останалите компоненти", "Извършва само събиране", "Съхранява снимки"], a: "Декодира инструкциите и координира работата на останалите компоненти" },
+          { q: "Какво е кеш памет (Cache)?", o: ["Свръхбърза памет между процесора и основната оперативна памет", "Външна флаш памет", "Оптично устройство"], a: "Свръхбърза памет между процесора и основната оперативна памет" },
+          { q: "Какво е шината на данните (Data Bus)?", o: ["Набор от линии за пренос на данни между компонентите", "Вид оперативна памет", "Видеокарта"], a: "Набор от линии за пренос на данни между компонентите" },
+          { q: "Коя е основната работна памет на компютъра?", o: ["RAM", "ROM", "DVD"], a: "RAM" },
+          { q: "Каква е ролята на ROM паметта?", o: ["Съдържа постоянни системни инструкции (напр. BIOS/UEFI), които не се изтриват при изключване", "Запаметява потребителски филми", "Служи за охлаждане"], a: "Съдържа постоянни системни инструкции (напр. BIOS/UEFI), които не се изтриват при изключване" },
+          { q: "Коя архитектура използва една обща памет за инструкции и данни?", o: ["Архитектура на Фон Нойман (Von Neumann)", "Харвардска архитектура (Harvard)", "Квантова архитектура"], a: "Архитектура на Фон Нойман (Von Neumann)" },
+          { q: "Какво определя тактовата честота на процесора?", o: ["Броя елементарни тактове (цикли) в секунда", "Размера на оперативната памет", "Капацитета на твърдия диск"], a: "Броя елементарни тактове (цикли) в секунда" },
+          { q: "Какво означава абревиатурата ALU?", o: ["Аритметично-логическо устройство", "Адаптивен логически уред", "Автоматична локална уредба"], a: "Аритметично-логическо устройство" }
+        ]
+      },
+      {
+        id: "inf-11-km",
+        grade: "11",
+        gradeLabel: "11. клас · Мрежи",
+        title: "Компютърни мрежи и комуникации",
+        description: "IP и MAC адреси, LAN и WAN, мрежова топология, рутери, суичове, DNS и комуникационни протоколи.",
+        questions: [
+          { q: "Какво е IP адрес?", o: ["Уникален логически идентификатор на устройство в мрежата", "Скорост на интернет връзката", "Вид мрежов кабел"], a: "Уникален логически идентификатор на устройство в мрежата" },
+          { q: "Какво е MAC адрес?", o: ["Уникален физически адрес на мрежовата карта", "Пощенски код", "Име на уебсайт"], a: "Уникален физически адрес на мрежовата карта" },
+          { q: "Кое от следните е специализирано мрежово устройство?", o: ["Рутер (Router)", "Процесор", "Монитор"], a: "Рутер (Router)" },
+          { q: "Какво означава LAN?", o: ["Локална компютърна мрежа (Local Area Network)", "Глобална мрежа", "Спътникова мрежа"], a: "Локална компютърна мрежа (Local Area Network)" },
+          { q: "Какво означава WAN?", o: ["Глобална мрежа на голям географски обхват (Wide Area Network)", "Домашна Bluetooth връзка", "Локална кабелна връзка"], a: "Глобална мрежа на голям географски обхват (Wide Area Network)" },
+          { q: "Кой протокол се използва за изпращане на електронна поща?", o: ["SMTP", "HTTP", "FTP"], a: "SMTP" },
+          { q: "Кое е характерно за мрежова топология тип 'звезда'?", o: ["Всички устройства са свързани към един централен комутатор/възел", "Устройствата са свързани в затворен кръг", "Няма централно устройство"], a: "Всички устройства са свързани към един централен комутатор/възел" },
+          { q: "Какво представлява системата DNS?", o: ["Служба за преобразуване на домейн имена в IP адреси", "Вид мрежов кабел", "Операционна система"], a: "Служба за преобразуване на домейн имена в IP адреси" },
+          { q: "Каква е основната задача на комутатора (Switch)?", o: ["Свързва устройства в локална мрежа и насочва пакетите по MAC адрес", "Усилва безжичния сигнал", "Изчислява графики"], a: "Свързва устройства в локална мрежа и насочва пакетите по MAC адрес" },
+          { q: "Каква е основната функция на маршрутизатора (Router)?", o: ["Свързва различни мрежи и определя маршрута на пакетите между тях", "Съхранява текстови документи", "Охлажда компютъра"], a: "Свързва различни мрежи и определя маршрута на пакетите между тях" }
+        ]
+      },
+      {
+        id: "inf-11-os",
+        grade: "11",
+        gradeLabel: "11. клас · Системен софтуер",
+        title: "Операционни системи",
+        description: "Ядро на ОС, процеси, многозадачност, файлови системи, драйвери, зареждащи програми (bootloader) и ОС с отворен код.",
+        questions: [
+          { q: "Коя е основната функция на операционната система?", o: ["Управление на хардуера и предоставяне на среда за изпълнение на програми", "Само показване на изображения", "Само изпращане на имейли"], a: "Управление на хардуера и предоставяне на среда за изпълнение на програми" },
+          { q: "Кое от изброените НЕ е операционна система?", o: ["Windows", "Linux", "Android", "BIOS"], a: "BIOS" },
+          { q: "Коя операционна система е базирана на Unix?", o: ["Windows XP", "macOS", "MS-DOS", "Windows 7"], a: "macOS" },
+          { q: "Коя команда в конзолата на Windows / MS-DOS показва съдържанието на директория?", o: ["LIST", "SHOW", "DIR", "OPEN"], a: "DIR" },
+          { q: "Какво е ядро (Kernel) на операционната система?", o: ["Файлова система", "Централната част на ОС, управляваща директно хардуерните ресурси", "Антивирусна програма", "Графична тема"], a: "Централната част на ОС, управляваща директно хардуерните ресурси" },
+          { q: "Кое е пример за мобилна операционна система?", o: ["Ubuntu Server", "Windows 10", "Android", "MS-DOS"], a: "Android" },
+          { q: "Какво е файлова система?", o: ["Антивирусна програма", "Метод за организиране, съхранение и достъп до файлове върху носител", "Процесорен драйвер", "Мрежова карта"], a: "Метод за организиране, съхранение и достъп до файлове върху носител" },
+          { q: "Какво представлява многозадачността (Multitasking)?", o: ["Изпълнение само на една задача", "Едновременно или паралелно изпълнение на няколко задачи/процеса", "Изтриване на файлове", "Форматиране на диск"], a: "Едновременно или паралелно изпълнение на няколко задачи/процеса" },
+          { q: "Какво прави командата FORMAT?", o: ["Преименува файл", "Подготвя (форматира) носител за запис с определена файлова система", "Копира папка", "Отваря документ"], a: "Подготвя (форматира) носител за запис с определена файлова система" },
+          { q: "Какво е процес в контекста на операционните системи?", o: ["Файлова система", "Текущо изпълняваща се инстанция на програма", "Изключен компютър", "Потребителски профил"], a: "Текущо изпълняваща се инстанция на програма" },
+          { q: "Как се нарича комуникацията между процеси (Inter-Process Communication)?", o: ["IPX", "HTTP", "IPC", "BIOS"], a: "IPC" },
+          { q: "Коя операционна система е с отворен код (Open Source)?", o: ["Windows", "macOS", "Linux", "MS-DOS"], a: "Linux" },
+          { q: "Какво е буфер (Buffer)?", o: ["Принтер", "Временна област в паметта за изравняване на скоростта при обмен на данни", "Захранващ кабел", "Звукова карта"], a: "Временна област в паметта за изравняване на скоростта при обмен на данни" },
+          { q: "Какво е драйвер (Device Driver)?", o: ["Папка", "Файлова система", "Специализирана програма за управление и комуникация с конкретно хардуерно устройство", "Текстов редактор"], a: "Специализирана програма за управление и комуникация с конкретно хардуерно устройство" },
+          { q: "Кое твърдение е вярно за Linux?", o: ["Използва се само за сървъри", "Няма графичен интерфейс", "Разпространява се със свободен и отворен код", "Произвежда се от Microsoft"], a: "Разпространява се със свободен и отворен код" },
+          { q: "Как се нарича интерфейсът, при който потребителят въвежда текстови команди?", o: ["Графичен интерфейс (GUI)", "Конзолен / команден интерфейс (CLI)", "Файлова система", "Сензорен интерфейс"], a: "Конзолен / команден интерфейс (CLI)" },
+          { q: "Какво е bootloader (начален зареждач)?", o: ["Файлова система", "Вид процесор", "Малка програма, която зарежда ядрото на операционната система при стартиране", "Уеб браузър"], a: "Малка програма, която зарежда ядрото на операционната система при стартиране" }
+        ]
+      }
+    ];
+
+    let activeModule = null;
+    let currentQuestions = [];
+    let timerInterval = null;
+    let timeLeft = 600;
+    let isSubmitted = false;
+
+    const modulesGrid = document.getElementById("modulesGrid");
+    const homeView = document.getElementById("homeView");
+    const setupView = document.getElementById("setupView");
+    const quizView = document.getElementById("quizView");
+    const backHomeBtn = document.getElementById("backHomeBtn");
+
+    function renderModules(filter = "all") {
+      modulesGrid.innerHTML = "";
+      const filtered = filter === "all"
+        ? quizModules
+        : quizModules.filter(m => m.grade === filter);
+
+      filtered.forEach(mod => {
+        const card = document.createElement("div");
+        card.className = "module-card";
+        card.onclick = () => openSetup(mod.id);
+        card.innerHTML = `
+          <div>
+            <span class="grade-pill">${mod.gradeLabel}</span>
+            <h3>${mod.title}</h3>
+            <p>${mod.description}</p>
+          </div>
+          <div class="module-meta">
+            <span>Банка: ${mod.questions.length} въпроса</span>
+            <span class="start-link">Започни →</span>
+          </div>
+        `;
+        modulesGrid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".filter-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".filter-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderModules(tab.dataset.filter);
+      });
+    });
+
+    function openSetup(moduleId) {
+      activeModule = quizModules.find(m => m.id === moduleId);
+      if (!activeModule) return;
+
+      document.getElementById("setupGradeBadge").textContent = activeModule.gradeLabel;
+      document.getElementById("setupTitle").textContent = activeModule.title;
+      document.getElementById("setupDesc").textContent = `${activeModule.description} Тестът съдържа 10 случайни въпроса от общо ${activeModule.questions.length}.`;
+
+      homeView.classList.add("hidden");
+      quizView.classList.add("hidden");
+      setupView.classList.remove("hidden");
+      backHomeBtn.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      if (!activeModule) return;
+      clearInterval(timerInterval);
+      isSubmitted = false;
+      timeLeft = 600;
+
+      document.getElementById("quizGradeBadge").textContent = activeModule.gradeLabel;
+      document.getElementById("quizTitle").textContent = activeModule.title;
+      document.getElementById("resultBox").classList.add("hidden");
+      document.getElementById("submitWrapper").classList.remove("hidden");
+
+      currentQuestions = shuffle(activeModule.questions).slice(0, 10);
+      const quizForm = document.getElementById("quizForm");
+      quizForm.innerHTML = "";
+
+      currentQuestions.forEach((item, idx) => {
+        const shuffledOptions = shuffle(item.o);
+        const qCard = document.createElement("div");
+        qCard.className = "question-card";
+        qCard.id = `q-card-${idx}`;
+
+        const optionsHtml = shuffledOptions.map(opt => `
+          <label class="option-label" data-value="${escapeHtml(opt)}">
+            <input type="radio" name="q${idx}" value="${escapeHtml(opt)}" />
+            <span>${escapeHtml(opt)}</span>
+          </label>
+        `).join("");
+
+        qCard.innerHTML = `
+          <div class="question-title">${idx + 1}. ${escapeHtml(item.q)}</div>
+          <div>${optionsHtml}</div>
+        `;
+        quizForm.appendChild(qCard);
+      });
+
+      setupView.classList.add("hidden");
+      quizView.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(Math.max(0, timeLeft) / 60);
+      const secs = Math.max(0, timeLeft) % 60;
+      document.getElementById("timerDisplay").textContent =
+        `Оставащо време: ${mins}:${secs.toString().padStart(2, "0")}`;
+    }
+
+    function submitQuiz() {
+      if (isSubmitted) return;
+      isSubmitted = true;
+      clearInterval(timerInterval);
+
+      let score = 0;
+
+      currentQuestions.forEach((item, idx) => {
+        const card = document.getElementById(`q-card-${idx}`);
+        const labels = card.querySelectorAll(".option-label");
+        const checked = card.querySelector(`input[name="q${idx}"]:checked`);
+        const userVal = checked ? checked.value : null;
+
+        if (userVal === item.a) {
+          score++;
+        }
+
+        labels.forEach(lbl => {
+          const val = lbl.getAttribute("data-value");
+          if (val === item.a) {
+            lbl.classList.add("option-correct");
+          } else if (userVal && val === userVal && val !== item.a) {
+            lbl.classList.add("option-wrong");
+          }
+        });
+
+        card.querySelectorAll('input[type="radio"]').forEach(inp => inp.disabled = true);
+      });
+
+      let gradeText = "";
+      let gradeColor = "";
+      if (score >= 9) {
+        gradeText = "Отличен (6)";
+        gradeColor = "#16a34a";
+      } else if (score >= 7) {
+        gradeText = "Много добър (5)";
+        gradeColor = "#2563eb";
+      } else if (score >= 5) {
+        gradeText = "Добър (4)";
+        gradeColor = "#d97706";
+      } else if (score >= 3) {
+        gradeText = "Среден (3)";
+        gradeColor = "#ea580c";
+      } else {
+        gradeText = "Слаб (2)";
+        gradeColor = "#dc2626";
+      }
+
+      const studentName = document.getElementById("studentNameInput").value.trim();
+      const nameRow = studentName ? `<div style="margin-bottom: 6px;">Ученик: <strong>${escapeHtml(studentName)}</strong></div>` : "";
+
+      document.getElementById("submitWrapper").classList.add("hidden");
+      const resultBox = document.getElementById("resultBox");
+      resultBox.innerHTML = `
+        ${nameRow}
+        <div style="font-size: 1.15rem;">Верни отговори: <strong>${score} от 10</strong> (${score * 10}%)</div>
+        <div class="grade-display" style="color: ${gradeColor};">Оценка: ${gradeText}</div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Прегледайте въпросите по-горе: верните отговори са маркирани в зелено, а евентуалните грешки — в червено.</p>
+        <div class="actions-row">
+          <button type="button" class="btn-primary" onclick="startQuiz()">Нов вариант на теста</button>
+          <button type="button" class="btn-secondary" onclick="goHome()">Избор на друг клас</button>
+        </div>
+      `;
+      resultBox.classList.remove("hidden");
+      resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function goHome() {
+      clearInterval(timerInterval);
+      isSubmitted = false;
+      setupView.classList.add("hidden");
+      quizView.classList.add("hidden");
+      homeView.classList.remove("hidden");
+      backHomeBtn.classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Инициализация
+    renderModules("all");
+  </script>
+</body>
+</html>
